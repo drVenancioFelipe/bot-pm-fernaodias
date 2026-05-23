@@ -1,0 +1,25 @@
+# Dependências
+node_modules/
+
+# Ambiente
+.env
+
+# Sessão WhatsApp (contém chaves privadas — NUNCA comitar)
+session/
+
+# Logs
+logs/
+*.log
+
+# Build
+dist/
+.cache/
+
+# SO
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp

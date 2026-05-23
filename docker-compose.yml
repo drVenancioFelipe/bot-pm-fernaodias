@@ -1,0 +1,41 @@
+version: '3.9'
+
+services:
+  bot:
+    build: .
+    image: bot-pm-fernaodias:latest
+    container_name: bot-pm-fernaodias
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    volumes:
+      # Sessão WhatsApp (persistente entre restarts)
+      - ./session:/app/session
+      # Logs estruturados
+      - ./logs:/app/logs
+
+    environment:
+      - NODE_ENV=production
+      - TZ=America/Sao_Paulo
+
+    # Limites de recursos (ajuste conforme seu servidor)
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('fs').existsSync('/app/logs/app.log') || process.exit(1)"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "5"
